@@ -15,6 +15,17 @@ judge agrees with human annotators.
    human majority are surfaced for review. That queue is the most useful output.
 6. **Postgres, not SQLite**, with the unique constraint on `(item_id, annotator_id)` doing real work.
 
+**Agreement statistics (decided)**
+- Build order: Cohen's kappa first, Fleiss's kappa later.
+- Judge vs human: Cohen's kappa between the judge's label and the human majority label per item.
+- Human vs human: deferred. Fleiss's kappa over the 3 annotators per item comes in a later step, so
+  the "human-vs-human" number in item 1 is not available until then.
+- Items with a 1-1-1 human split have no majority and are excluded from the judge comparison. The
+  export reports how many were excluded.
+- Every kappa in the export and README is labelled "Cohen κ" or "Fleiss κ", and reports the label
+  distribution alongside it.
+- Rejected for now: Fleiss over 4 raters (3 humans + judge), and per-annotator Cohen averaging.
+
 **Acceptance tests (write first, from Project 1)**
 - 500 concurrent assignment requests never give one item to the same annotator twice.
 - Every item ends with exactly 3 judgements.
