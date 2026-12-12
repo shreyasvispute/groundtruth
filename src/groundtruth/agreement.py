@@ -4,6 +4,19 @@ from collections import Counter
 from collections.abc import Hashable, Sequence
 
 
+def majority_label(labels: Sequence[Hashable]) -> Hashable | None:
+    """The label chosen by more than half of the raters, or None if there is no majority.
+
+    A plurality is not enough: 2 of 4 is a tie and 2 of 4 with two other labels is still
+    short of more than half, so both return None. With three raters per item only a 1-1-1
+    split returns None.
+    """
+    if not labels:
+        raise ValueError("need at least one label to find a majority")
+    label, count = Counter(labels).most_common(1)[0]
+    return label if count * 2 > len(labels) else None
+
+
 def cohens_kappa(rater_a: Sequence[Hashable], rater_b: Sequence[Hashable]) -> float:
     """Cohen's kappa for two raters who labelled the same items, in the same order.
 
